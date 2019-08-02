@@ -32,8 +32,23 @@ type A -> B = f: A --> B | forall a :: f.requires(a)
 
 `reads` and `requires`
 ```cs
-var f := (x: ReferenceType) reads this requires WF(x) => Property(x)
+var f := (x: ReferenceType) reads x requires WF(x) => Property(x)
 ``` 
+
+Lambdas can `reads` their captured environment:
+
+(from `Test/dafny0/Comprehensions.dfy`)
+
+```cs
+class SeqOp {
+  var x: real
+  
+  function method S6(n: nat): seq<real>
+    reads this
+  {
+    seq(n, i reads this => if i < 20 then 2.5 else x)
+  }
+```
 
 # Comprehensions
 
@@ -46,4 +61,3 @@ var squares := seq(8, i => i*i);
 assert |squares| == 8;
 assert squares[6] == 36;
 ```
-
