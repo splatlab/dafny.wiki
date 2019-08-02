@@ -65,6 +65,6 @@ assert squares[6] == 36;
 ## Set
 
 ```cs
-function method Id(x: int): int { x }  // for triggering
+function method Id(x: int): int { x }
 var squares := set i | 0 <= i && i < 100 :: Id(i)*i;
 ```
