@@ -13,6 +13,19 @@ while i < 10
 }
 ```
 
+# Nullable types
+
+(from https://github.com/dafny-lang/dafny/releases)
+
+A declaration of a class or trait C gives rise to two types, C? and C.
+
+Type C? is the possibly null reference type for C objects. Previously in Dafny, this was the only type the class or trait gave rise to and it then had the different name C.
+
+Type C is a non-null version of C?. It is a defined as the subset type:
+
+`type C = c: C? | c != null`
+Note that the ? is part of the name of the class C?. It is not a suffix operator, so there cannot be any space between the C and the ?. Also, if a class C has type parameters, then these are mentioned after the type names C? and C, for example, `C?<int>` and `<int>`.
+
 # Arrow types (Functions)
 
 (from https://github.com/dafny-lang/dafny/commit/897c8e87bccc61464f54f4227a54075c7a581fd0)
