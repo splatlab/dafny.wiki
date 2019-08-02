@@ -2,7 +2,7 @@
 
 ## While
 
-```
+```cs
 var a := new [2] (_ => 0);
 var i : nat := 0;
 while i < 10
@@ -27,4 +27,23 @@ type A -> B = f: A ~> B | forall a :: f.reads(a) == {}
 `A -> B`
 This is the total arrow. It does not allow either read effects or preconditions. Note that the previous syntax -> now means a total arrow, not the general arrow. The total arrow is a built-in subset type of the partial arrow:
 type A -> B = f: A --> B | forall a :: f.requires(a)
+
+## Lambdas
+
+`reads` and `requires`
+```cs
+var f := (x: ReferenceType) reads this requires WF(x) => Property(x)
+``` 
+
+# Comprehensions
+
+(from `Test/dafny0/Comprehensions.dfy`)
+
+## Sequence
+
+```cs
+var squares := seq(8, i => i*i);
+assert |squares| == 8;
+assert squares[6] == 36;
+```
 
