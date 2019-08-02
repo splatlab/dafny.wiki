@@ -68,3 +68,12 @@ assert squares[6] == 36;
 function method Id(x: int): int { x }
 var squares := set i | 0 <= i && i < 100 :: Id(i)*i;
 ```
+
+## Map
+
+(from https://github.com/dafny-lang/dafny/releases)
+
+[..] general map comprehensions, of the form `map x,y | R(x,y) :: f(x,y) := g(x,y)`.
+This map takes f(x,y) to g(x,y), where x and y are any values that satisfy
+`R(x, y)`. The ordinary map comprehension `map x | R(x) :: g(x)` is a special case
+of the general map comprehension `map x | R(x) :: x := g(x)`.
