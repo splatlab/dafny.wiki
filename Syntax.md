@@ -77,3 +77,9 @@ var squares := set i | 0 <= i && i < 100 :: Id(i)*i;
 This map takes f(x,y) to g(x,y), where x and y are any values that satisfy
 `R(x, y)`. The ordinary map comprehension `map x | R(x) :: g(x)` is a special case
 of the general map comprehension `map x | R(x) :: x := g(x)`.
+
+# Imperative code
+
+(from https://github.com/dafny-lang/dafny/releases)
+
+`old@L(expr)` and `unchanged@L(frame_expr)` expressions, which can refer to the value of the heap at an indicated statement label L.
