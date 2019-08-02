@@ -61,3 +61,10 @@ var squares := seq(8, i => i*i);
 assert |squares| == 8;
 assert squares[6] == 36;
 ```
+
+## Set
+
+```cs
+function method Id(x: int): int { x }  // for triggering
+var squares := set i | 0 <= i && i < 100 :: Id(i)*i;
+```
